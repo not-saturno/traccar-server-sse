@@ -14,7 +14,7 @@ Documentação das funcionalidades e alterações desta fork em relação ao
 | [suavizacao.md](suavizacao.md) | Suavização de localização: algoritmo de referência e o que foi implementado (animação da troca de ponto no front) |
 | [tk915.md](tk915.md) | Rastreador TKSTAR TK915 dos ônibus: comandos SMS (manual oficial, gist da comunidade e fornecedor), configuração para este servidor, comandos pelo servidor |
 | [osmand-security.md](osmand-security.md) | Segurança dos protocolos dos rastreadores: OsmAnd e Watch (o dos GPS dos ônibus) |
-| [desenvolvimento.md](desenvolvimento.md) | Desenvolvimento: modo dev via Docker (hot reload, depurador, portas) ou direto no host |
+| [desenvolvimento.md](desenvolvimento.md) | Subir o Traccar básico localmente: `setup/build-dist.sh linux-x64` e `traccar.sh` |
 | [cloudflare.md](cloudflare.md) | Publicar na Cloudflare via Cloudflare Tunnel (produção e dev), limites e ajustes do painel |
 | [imagem-docker.md](imagem-docker.md) | Exportar a imagem Docker (tags `<versão>` e `latest`) e rodar no servidor atrás do Caddy, inclusive com certificado para IP (sem domínio) |
 | [deploy.md](deploy.md) | Produção: Caddy com HTTPS automático (recomendado) ou nginx, no host ou em Docker, front, verificação |

@@ -115,6 +115,11 @@ Formato: mais recente primeiro. Datas em AAAA-MM-DD.
   `docker/compose/traccar-sse-caddy.yaml`. Passa a ser o caminho recomendado em [deploy.md](deploy.md).
 
 ### Alterado
+- `docs/desenvolvimento.md` reescrito só com o passo a passo para subir o Traccar básico
+  (`setup/build-dist.sh linux-x64` e `dist/traccar-6.16.0-linux-x64/traccar.sh`); a seção do modo desenvolvedor
+  via Docker saiu, porque o compose de dev já tinha sido removido.
+- Front: botão **Entrar** removido do mapa (barra superior e rodapé da lista). O login é acessado só pelo link
+  `/login`, que também é escrito no console do navegador ao abrir o app. As rotas e o login não mudaram.
 - `docker/Dockerfile.sse` compila front e backend na arquitetura da máquina de build (`$BUILDPLATFORM`); só o
   `jlink` e a imagem final usam a arquitetura alvo. O build ARM num PC x86 não roda npm e Gradle sob emulação.
   `setup/docker-export.sh` exporta só a plataforma pedida (`docker save --platform`) e mostra a arquitetura da

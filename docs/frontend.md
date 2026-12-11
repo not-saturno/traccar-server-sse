@@ -33,8 +33,10 @@ git submodule update --init --remote traccar-web
 | `/settings/logs` (logs) | Redireciona para `/login` | Mensagens brutas dos rastreadores em tempo real (ver [abaixo](#logs-em-tempo-real-settingslogs)) |
 | `/settings/account` (conta) | Redireciona para `/login` | Nome, e-mail e troca da própria senha (pede a senha atual) |
 
-- Menu do mapa: o visitante vê **MAPA** e **ENTRAR**. O usuário logado vê também **RELATÓRIOS**, **CONFIGURAR**,
-  **CONTA** e **SAIR**.
+- Sem botão **Entrar** no mapa: o login é acessado só pelo link `/login`, passado a quem precisa. O link também
+  aparece no console do navegador (F12) ao abrir o app (`src/main.ts`). O visitante só vê o mapa e a lista. O
+  usuário logado vê **RELATÓRIOS**, **CONFIGURAR**, **CONTA** e **SAIR** (no celular, configurações e sair na barra
+  superior). Isso só esconde o caminho: a proteção continua sendo login e senha no servidor.
 - A sessão é o cookie `JSESSIONID` do Traccar (`POST /api/session`). O store `src/stores/session.ts` restaura a
   sessão uma vez por carregamento (`GET /api/session`).
 - Um `401` em rota protegida limpa a sessão e manda para o login.
@@ -79,7 +81,7 @@ Ponto de quebra: `md` (768px).
 
 | Tela | Celular | Desktop |
 |---|---|---|
-| Mapa (`/`) | Mapa em tela cheia. A lista abre como bottom sheet (60% da altura) pelo botão **Ônibus (n)** ou pelo menu, e fecha no X ou ao tocar no mapa. Entrar, configurações e sair ficam na barra superior | Painel lateral com a lista e atalhos |
+| Mapa (`/`) | Mapa em tela cheia. A lista abre como bottom sheet (60% da altura) pelo botão **Ônibus (n)** ou pelo menu, e fecha no X ou ao tocar no mapa. Configurações e sair (logado) ficam na barra superior | Painel lateral com a lista e atalhos |
 | `/settings/*` | Barra superior (voltar ao mapa + seção atual) e abas fixas embaixo: Relatórios, Novo, Dispositivos, Logs, Conta (administrador: também Usuários e Fatores); com muitos itens a barra rola na horizontal (largura mínima por item) e centraliza o item da página aberta | Menu lateral (`w-64`) |
 | Dispositivos | Cards com editar/excluir | Tabela paginada |
 | Formulários | Uma coluna, botões em largura total e empilhados | Duas colunas onde couber |
@@ -279,8 +281,8 @@ Veja `traccar-web/.env.example`.
 
 ## Rodando localmente
 
-Com Docker (front com hot reload + backend + depurador): ver [desenvolvimento.md](desenvolvimento.md#docker-modo-desenvolvedor).
-Sem Docker:
+Pacote pronto (servidor + front, sem hot reload): ver [desenvolvimento.md](desenvolvimento.md). Com hot reload no
+front:
 
 ```bash
 # 1. servidor (na raiz deste repo). O debug.xml já tem public.enable=true e web.path=./traccar-web/dist
